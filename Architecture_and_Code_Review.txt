@@ -1,0 +1,32 @@
+1. Tác hại của from datetime import * và xung đột biến global
+
+Việc sử dụng cú pháp import * (Wildcard import) sẽ tải toàn bộ các lớp, hàm và hằng số từ module datetime vào không gian tên (namespace) hiện tại của chương trình.
+
+Module datetime trong Python chứa sẵn một class có tên là time (dùng để đại diện cho thời gian trong ngày). 
+Nếu trong mã nguồn của bạn đã có một biến global time = 120, câu lệnh from datetime import * có thể ghi đè class time lên biến time của bạn (hoặc ngược lại, tùy vào thứ tự khai báo). 
+Điều này dẫn đến các lỗi logic cực kỳ khó gỡ (ví dụ: thay vì xử lý con số 120, hệ thống lại hiểu nhầm đó là một đối tượng thời gian).
+
+2. Hàm tạo thư mục tối ưu trong thư viện os
+
+Thư viện os cung cấp hàm os.makedirs(path, exist_ok=True).
+
+So với os.mkdir(), hàm makedirs có hai ưu điểm vượt trội:
+
+Cho phép tạo các thư mục lồng nhau cùng lúc (ví dụ: media_vault/2026/video).
+
+Khi truyền tham số exist_ok=True, chương trình sẽ tự động bỏ qua nếu thư mục đó đã tồn tại trên máy chủ, giúp ngăn chặn hoàn toàn lỗi sập ứng dụng FileExistsError.
+
+3. Phác thảo Sơ đồ cấu trúc cây thư mục (Folder Tree) 
+
+Rikkei_Media/
+│
+├── storage/
+│   ├── __init__.py
+│   ├── disk_manager.py
+│   └── io_helper.py
+│
+├── analytics/
+│   ├── __init__.py
+│   └── time_validator.py
+│
+└── main.py 
